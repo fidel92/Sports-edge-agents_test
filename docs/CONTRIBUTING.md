@@ -37,6 +37,7 @@ Or `docker compose up` and open http://localhost:8501.
 - All numbers shown to the user must trace to a tool call (logged in `tool_calls`).
 - Synthetic rows carry `is_synthetic` and never train a real model.
 - Never commit `.env` or API keys.
+- Data rules (sources and their terms, retention, quality checks, schema changes) are in [DATA_GOVERNANCE.md](DATA_GOVERNANCE.md). A new data source needs a row in its source register before its ingest code is merged, and `python -m data.validate` must pass.
 
 ## MCP servers
 

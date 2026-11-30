@@ -16,6 +16,8 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: pytest
+      - name: Data quality checks on collected/ (docs/DATA_GOVERNANCE.md)
+        run: python -m data.validate
 
   docker:
     runs-on: ubuntu-latest

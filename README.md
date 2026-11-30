@@ -192,6 +192,7 @@ The app is only reachable from the machine running it (`127.0.0.1`), because it 
 
 ```bash
 pytest && ruff check .
+python -m data.validate   # data quality checks on collected/ (docs/DATA_GOVERNANCE.md)
 ```
 
 ## Evaluation
@@ -216,7 +217,7 @@ pytest && ruff check .
 | `collected/` | Cloud-collected data that cannot be rebuilt |
 | `var/` | Local DuckDB files (git-ignored) |
 
-See [PLAN.md](PLAN.md) for what is left, [NOTES.md](NOTES.md) for the dated log, [docs/INCIDENTS.md](docs/INCIDENTS.md) for what broke and what we tried, and [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for team conventions.
+See [PLAN.md](PLAN.md) for what is left, [NOTES.md](NOTES.md) for the dated log, [docs/INCIDENTS.md](docs/INCIDENTS.md) for what broke and what we tried, [docs/DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md) for data sources, their terms, retention and the quality checks, and [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for team conventions.
 
 ## Known limits
 

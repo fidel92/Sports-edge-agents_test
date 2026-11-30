@@ -42,8 +42,12 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python -m data.refresh --db var/ci.duckdb --from-season 2018
+      - name: Keep a copy of collected/ to check the export against (append-only)
+        run: cp -r collected /tmp/collected-before || mkdir -p /tmp/collected-before
       - name: Export collected data
         run: python -m data.collect export --db var/ci.duckdb
+      - name: Check the export before committing it (data.validate; a failure commits nothing)
+        run: python -m data.validate --baseline /tmp/collected-before
       - name: Commit collected data
         run: |
           git config user.name "github-actions[bot]"
