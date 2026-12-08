@@ -1,0 +1,10 @@
+# Same lint settings as the project, plus the exception pyproject.toml gives "tests/*",
+# because code/test_validate.py is a review copy of tests/test_validate.py.
+extend = "../pyproject.toml"
+
+[lint.per-file-ignores]
+"code/test_validate.py" = ["C408"]
+
+# From this folder ruff cannot see that `data` is the project's own package; say so, as at the repo root.
+[lint.isort]
+known-first-party = ["agents", "app", "contracts", "data", "mcp_servers", "model"]

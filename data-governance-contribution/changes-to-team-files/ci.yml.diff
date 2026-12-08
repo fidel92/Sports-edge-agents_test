@@ -1,0 +1,13 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 1774f3d..3a44653 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -16,6 +16,8 @@ jobs:
+       - run: pip install -e ".[dev]"
+       - run: ruff check .
+       - run: pytest
++      - name: Data quality checks on collected/ (docs/DATA_GOVERNANCE.md)
++        run: python -m data.validate
+ 
+   docker:
+     runs-on: ubuntu-latest
